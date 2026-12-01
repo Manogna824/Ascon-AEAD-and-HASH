@@ -1,0 +1,9 @@
+================================================================================
+Vivado Batch Synthesis Summary (Target: xc7z010clg400-1 @ 100 MHz)
+Date: 2026-11-23 02:46:50
+================================================================================
+permutation_1r : IMPLEMENTED SUCCESSFULLY
+permutation_2r : IMPLEMENTED SUCCESSFULLY
+permutation_half : IMPLEMENTED SUCCESSFULLY
+permutation_1r_espresso : IMPLEMENTED SUCCESSFULLY
+permutation_serial32 : IMPLEMENTED SUCCESSFULLY

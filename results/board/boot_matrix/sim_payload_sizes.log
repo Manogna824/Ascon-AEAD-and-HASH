@@ -1,0 +1,40 @@
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Nov  5 04:43:14 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_payload_sizes_snap/xsim_script.tcl
+# xsim {tb_payload_sizes_snap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[BRAM] Initializing 16 KB BRAM from: firmware/tests/boot_matrix/bram_payload_64b.hex
+[BRAM] Initializing 16 KB BRAM from: firmware/tests/boot_matrix/bram_payload_1024b.hex
+[BRAM] Initializing 16 KB BRAM from: firmware/tests/boot_matrix/bram_payload_4096b.hex
+================================================================================
+STARTING EMPIRICAL BOOT LATENCY SCALING BENCHMARK (64B, 1KB, 4KB)
+Clock: 100 MHz (10 ns/cycle) | Architecture: Ascon-Hash256 + PicoRV32 + DMA
+================================================================================
+
+--- Benchmarking 64 Bytes Payload ---
+  [64 B]   reset_to_jump = 906 cycles (9.06 us) | reset_to_pass = 1343 cycles (13.43 us)
+
+--- Benchmarking 1024 Bytes (1 KB) Payload ---
+  [1024 B] reset_to_jump = 2706 cycles (27.06 us) | reset_to_pass = 3156 cycles (31.56 us)
+
+--- Benchmarking 4096 Bytes (4 KB) Payload ---
+  [4096 B] reset_to_jump = 8462 cycles (84.62 us) | reset_to_pass = 8934 cycles (89.34 us)
+
+================================================================================
+EMPIRICAL BENCHMARK SUMMARY (100 MHz):
+  Size      Reset->Jump (cyc / us)      Reset->TestPass (cyc / us)
+  64 B:       906 cyc (  9.06 us)        1343 cyc ( 13.43 us)
+  1024 B:    2706 cyc ( 27.06 us)        3156 cyc ( 31.56 us)
+  4096 B:    8462 cyc ( 84.62 us)        8934 cyc ( 89.34 us)
+================================================================================
+$finish called at time : 134655 ns : File "<REPO_ROOT>/tb/integration/tb_payload_sizes.sv" Line 237
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Nov  5 04:43:17 2026...

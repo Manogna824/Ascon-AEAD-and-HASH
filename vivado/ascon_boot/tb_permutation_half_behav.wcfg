@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_permutation_half_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_permutation_half" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="25,219.035 ns"></ZoomStartTime>
+      <ZoomEndTime time="26,108.194 ns"></ZoomEndTime>
+      <Cursor1Time time="25,960.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="307"></NameColumnWidth>
+      <ValueColumnWidth column_width="179"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="31" />
+   <wvobject fp_name="/tb_permutation_half/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/rst_n" type="logic">
+      <obj_property name="ElementShortName">rst_n</obj_property>
+      <obj_property name="ObjectShortName">rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/start" type="logic">
+      <obj_property name="ElementShortName">start</obj_property>
+      <obj_property name="ObjectShortName">start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/rounds" type="array">
+      <obj_property name="ElementShortName">rounds[3:0]</obj_property>
+      <obj_property name="ObjectShortName">rounds[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/ready" type="logic">
+      <obj_property name="ElementShortName">ready</obj_property>
+      <obj_property name="ObjectShortName">ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/in_x0" type="array">
+      <obj_property name="ElementShortName">in_x0[63:0]</obj_property>
+      <obj_property name="ObjectShortName">in_x0[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/in_x1" type="array">
+      <obj_property name="ElementShortName">in_x1[63:0]</obj_property>
+      <obj_property name="ObjectShortName">in_x1[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/in_x2" type="array">
+      <obj_property name="ElementShortName">in_x2[63:0]</obj_property>
+      <obj_property name="ObjectShortName">in_x2[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/in_x3" type="array">
+      <obj_property name="ElementShortName">in_x3[63:0]</obj_property>
+      <obj_property name="ObjectShortName">in_x3[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/in_x4" type="array">
+      <obj_property name="ElementShortName">in_x4[63:0]</obj_property>
+      <obj_property name="ObjectShortName">in_x4[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/out_x0" type="array">
+      <obj_property name="ElementShortName">out_x0[63:0]</obj_property>
+      <obj_property name="ObjectShortName">out_x0[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/out_x1" type="array">
+      <obj_property name="ElementShortName">out_x1[63:0]</obj_property>
+      <obj_property name="ObjectShortName">out_x1[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/out_x2" type="array">
+      <obj_property name="ElementShortName">out_x2[63:0]</obj_property>
+      <obj_property name="ObjectShortName">out_x2[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/out_x3" type="array">
+      <obj_property name="ElementShortName">out_x3[63:0]</obj_property>
+      <obj_property name="ObjectShortName">out_x3[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/out_x4" type="array">
+      <obj_property name="ElementShortName">out_x4[63:0]</obj_property>
+      <obj_property name="ObjectShortName">out_x4[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/errors" type="array">
+      <obj_property name="ElementShortName">errors[31:0]</obj_property>
+      <obj_property name="ObjectShortName">errors[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/cycle_cnt" type="array">
+      <obj_property name="ElementShortName">cycle_cnt[31:0]</obj_property>
+      <obj_property name="ObjectShortName">cycle_cnt[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/CLK_PERIOD" type="array">
+      <obj_property name="ElementShortName">CLK_PERIOD[63:0]</obj_property>
+      <obj_property name="ObjectShortName">CLK_PERIOD[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_N_VECS" type="array">
+      <obj_property name="ElementShortName">PERM_N_VECS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_N_VECS[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_ROUNDS" type="array">
+      <obj_property name="ElementShortName">PERM_ROUNDS[0:131][3:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_ROUNDS[0:131][3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_IN_X0" type="array">
+      <obj_property name="ElementShortName">PERM_IN_X0[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_IN_X0[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_IN_X1" type="array">
+      <obj_property name="ElementShortName">PERM_IN_X1[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_IN_X1[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_IN_X2" type="array">
+      <obj_property name="ElementShortName">PERM_IN_X2[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_IN_X2[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_IN_X3" type="array">
+      <obj_property name="ElementShortName">PERM_IN_X3[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_IN_X3[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_IN_X4" type="array">
+      <obj_property name="ElementShortName">PERM_IN_X4[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_IN_X4[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_OUT_X0" type="array">
+      <obj_property name="ElementShortName">PERM_OUT_X0[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_OUT_X0[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_OUT_X1" type="array">
+      <obj_property name="ElementShortName">PERM_OUT_X1[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_OUT_X1[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_OUT_X2" type="array">
+      <obj_property name="ElementShortName">PERM_OUT_X2[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_OUT_X2[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_OUT_X3" type="array">
+      <obj_property name="ElementShortName">PERM_OUT_X3[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_OUT_X3[0:131][63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_permutation_half/PERM_OUT_X4" type="array">
+      <obj_property name="ElementShortName">PERM_OUT_X4[0:131][63:0]</obj_property>
+      <obj_property name="ObjectShortName">PERM_OUT_X4[0:131][63:0]</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,117 @@
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Fri Nov  6 10:03:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_secure_boot_sim/xsim_script.tcl
+# xsim {tb_secure_boot_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[BRAM] Initializing 16 KB BRAM from: firmware/bootrom/secure_boot.hex
+================================================================================
+STARTING COMPLETE 9-CASE SECURE BOOT MATRIX TESTBENCH (tb_secure_boot.sv)
+Target: Initial Research Â§12.5 & Requirements R14, R17
+Hardware: PicoRV32 + 16 KB BRAM + Ascon Coprocessor + Streaming DMA + Boot Ctrl
+================================================================================
+
+----------------------------------------------------------------
+--- CASE 1: Valid Untampered Candidate Firmware Image ---
+----------------------------------------------------------------
+  [PASS] Case 1: test_pass asserted (CPU jumped to candidate payload)
+  [PASS] Case 1: LEDs illuminate solid boot pattern 4'b1111
+  [PASS] Case 1: Hardware boot_jump_enable is 1
+  [PASS] Case 1: Hardware boot_refuse is 0
+  [TIMING] reset->jump_enable : 906 cycles = 9.06 us @ 100 MHz [MEASURE]
+  [TIMING] reset->test_pass   : 1342 cycles = 13.42 us @ 100 MHz [MEASURE]
+  [SPEC]   Clock: 100 MHz, Payload: 64 bytes (TRUSTED_PAYLOAD_LEN)
+  [ASSUME] Larger payloads require re-parameterizing firmware and re-running sim.
+  [PASS] Timing: reset_to_jump > 0
+  [PASS] Timing: reset_to_test_pass > reset_to_jump
+  [PASS] Timing: reset_to_jump equals 906 cycles (64B)
+  [PASS] Timing: reset_to_test_pass equals 1342 cycles (64B)
+
+----------------------------------------------------------------
+--- CASE 2: Byte-Flipped Firmware (Payload Tampering) ---
+----------------------------------------------------------------
+  [PASS] Case 2: Deterministic refusal LED pattern 4'b1010 detected
+  [PASS] Case 2: Candidate payload never executed (test_pass is 0)
+  [PASS] Case 2: Hardware boot_jump_enable remains 0
+
+----------------------------------------------------------------
+--- CASE 3: Wrong Reference Digest (Provisioning Error) ---
+----------------------------------------------------------------
+  [PASS] Case 3: Refusal pattern 4'b1010 on wrong reference digest
+  [PASS] Case 3: test_pass remains 0
+  [PASS] Case 3: boot_jump_enable remains 0
+
+----------------------------------------------------------------
+--- CASE 4: Invalid Declared Length (Header Violation) ---
+----------------------------------------------------------------
+  [PASS] Case 4: Immediate refusal on length violation (LED = 4'b1010)
+  [PASS] Case 4: test_pass remains 0
+  [PASS] Case 4: boot_jump_enable remains 0
+
+----------------------------------------------------------------
+--- CASE 5: Malformed Header Magic (0xDEADBEEF) ---
+----------------------------------------------------------------
+  [PASS] Case 5: Immediate refusal on malformed magic (LED = 4'b1010)
+  [PASS] Case 5: test_pass remains 0
+  [PASS] Case 5: boot_jump_enable remains 0
+
+----------------------------------------------------------------
+--- CASE 6: Injected DMA Error / Timeout ---
+----------------------------------------------------------------
+  [EVENT] DMA busy detected at 45785000, asserting abort!
+  [PASS] Case 6: DMA error caught deterministically (LED = 4'b1010)
+  [PASS] Case 6: test_pass remains 0
+  [PASS] Case 6: boot_jump_enable remains 0
+
+----------------------------------------------------------------
+--- CASE 7: Injected Accelerator Error ---
+----------------------------------------------------------------
+  [EVENT] Accelerator busy detected at 54485000, injecting error!
+  [PASS] Case 7: Accelerator fault caught deterministically (LED = 4'b1010)
+  [PASS] Case 7: test_pass remains 0
+  [PASS] Case 7: boot_jump_enable remains 0
+
+----------------------------------------------------------------
+--- CASE 8: Asynchronous Reset Mid-Verification ---
+----------------------------------------------------------------
+  [EVENT] Asserting reset mid-verification at time 552690000...
+  [PASS] Case 8: Controller safely in STATE_RESET (0)
+  [PASS] Case 8: boot_jump_enable is 0 during reset
+  [PASS] Case 8: test_pass remained 0
+
+----------------------------------------------------------------
+--- CASE 9: Repeated Boot Attempt After Refusal ---
+----------------------------------------------------------------
+  [DEBUG Case 9 pre-posedge] tamper_det=1, dut.tamper_det=0
+  [DEBUG Case 9 post-posedge] tamper_latched=1, fsm_state= 7, refuse=1
+  [PASS] Case 9: Tamper latched in hardware
+  [PASS] Case 9: Controller in STATE_HALT_REFUSE
+  [PASS] Case 9: boot_refuse asserted
+  [PASS] Case 9: Remains locked in STATE_HALT_REFUSE after repeated attempt
+  [PASS] Case 9: boot_jump_enable remains 0
+  [PASS] Case 9: boot_refuse remains 1
+
+================================================================================
+COMPLETE SECURE BOOT 9-CASE MATRIX SUMMARY
+================================================================================
+Total Assertions Tested: 35
+Passed:                  35
+Failed:                  0
+================================================================================
+
+--- BOOT TIMING NOTE (SP 800-232, 100 MHz) [SPEC] ---
+Formula: boot_us = cycles x 10ns / 1000
+Payload 64 B (Case 1): see TIMING lines above [MEASURE]
+Larger payloads: re-parameterize TRUSTED_PAYLOAD_LEN and re-run [REC]
+On-board measurement needed for actual silicon timing [ASSUME]
+[ALL 9 CASES PASSED] Secure Boot Implementation verification complete.
+$finish called at time : 553230 ns : File "<REPO_ROOT>/tb/integration/tb_secure_boot.sv" Line 522
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Nov  6 10:03:39 2026...

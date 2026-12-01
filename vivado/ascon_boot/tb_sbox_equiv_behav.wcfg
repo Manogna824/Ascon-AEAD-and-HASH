@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_sbox_equiv_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_sbox_equiv" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,289.770 ns"></ZoomEndTime>
+      <Cursor1Time time="32.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="307"></NameColumnWidth>
+      <ValueColumnWidth column_width="174"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="7" />
+   <wvobject fp_name="/tb_sbox_equiv/in_x" type="array">
+      <obj_property name="ElementShortName">in_x[4:0]</obj_property>
+      <obj_property name="ObjectShortName">in_x[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sbox_equiv/out_base" type="array">
+      <obj_property name="ElementShortName">out_base[4:0]</obj_property>
+      <obj_property name="ObjectShortName">out_base[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sbox_equiv/out_espresso" type="array">
+      <obj_property name="ElementShortName">out_espresso[4:0]</obj_property>
+      <obj_property name="ObjectShortName">out_espresso[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sbox_equiv/out_kernel" type="array">
+      <obj_property name="ElementShortName">out_kernel[4:0]</obj_property>
+      <obj_property name="ObjectShortName">out_kernel[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sbox_equiv/out_bdd" type="array">
+      <obj_property name="ElementShortName">out_bdd[4:0]</obj_property>
+      <obj_property name="ObjectShortName">out_bdd[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sbox_equiv/SBOX_GOLDEN" type="array">
+      <obj_property name="ElementShortName">SBOX_GOLDEN[0:31][4:0]</obj_property>
+      <obj_property name="ObjectShortName">SBOX_GOLDEN[0:31][4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sbox_equiv/errors" type="array">
+      <obj_property name="ElementShortName">errors[31:0]</obj_property>
+      <obj_property name="ObjectShortName">errors[31:0]</obj_property>
+   </wvobject>
+</wave_config>
